@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Reef Patrol — Spot the Difference</title>
+<meta name="description" content="Two reefs side by side, one of them lying: find 8, 9 then 10 differences across three hand-drawn underwater scenes before the tide clock runs out.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <h1>PRISM REEF PATROL</h1>
+        <p>Two reefs. One is lying. Find every difference before the tide clock runs out.</p>
+      </div>
+    </div>
+    <div class="hud-stats" aria-label="Game status">
+      <div class="stat"><label>REMAINING</label><strong id="remainCount">8</strong></div>
+      <div class="stat"><label>FOUND</label><strong id="foundCount">0 / 8</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="scoreCount">0</strong></div>
+      <div class="stat"><label>STREAK</label><strong id="streakCount">×0</strong></div>
+      <div class="stat time"><label>TIDE CLOCK</label><strong id="clockCount">2:30</strong></div>
+    </div>
+  </header>
+
+  <section id="levelbar">
+    <div id="levelTabs" role="tablist" aria-label="Reef levels"></div>
+    <div id="timerTrack" aria-hidden="true"><div id="timerFill"></div></div>
+    <div id="pipRow" aria-label="Difference progress"></div>
+  </section>
+
+  <section id="panels">
+    <figure class="panel-card">
+      <figcaption><span class="dot dot-a"></span> ORIGINAL REEF <em id="levelNameA">Sunlit Shallows</em></figcaption>
+      <div class="canvas-wrap"><canvas id="panelA" width="640" height="480"></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-card">
+      <figcaption><span class="dot dot-b"></span> MIRROR REEF <em id="levelNameB">spot what changed</em></figcaption>
+      <div class="canvas-wrap"><canvas id="panelB" width="640" height="480"></canvas></div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <p id="overlayKicker">REEF CLEARED</p>
+        <h2 id="overlayTitle">Every difference found!</h2>
+        <p id="overlayText"></p>
+        <div id="overlayStars" aria-hidden="true"></div>
+        <button id="overlayButton" type="button">Dive deeper →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <button id="hintButton" type="button">◉ Hint <span id="hintCount">3 left</span></button>
+    <button id="pauseButton" type="button">❚❚ Pause</button>
+    <button id="restartButton" type="button">↻ Restart reef</button>
+    <button id="soundButton" type="button">♪ Sound on</button>
+    <p id="message" role="status">Click a difference on either reef. Wrong clicks cost 5 seconds.</p>
+    <p class="keys">Keys: <kbd>←↑↓→</kbd> move lens · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>1–3</kbd> reef</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
